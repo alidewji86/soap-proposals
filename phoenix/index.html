@@ -109,7 +109,7 @@ form.addEventListener('submit', async (e) => {
   hint.classList.remove('error'); hint.textContent = '';
   try {
     const slug = (await sha256hex(word)).slice(0,24);
-    const res = await fetch(slug + '/', { method:'HEAD' });
+    const res = await fetch(slug + '/?_=' + Date.now(), { method:'HEAD', cache:'no-store' });
     if (res.ok) {
       hint.textContent = 'Welcome in.';
       window.location.href = slug + '/';
