@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Phoenix · Your SOAP Offer</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0A0E14;color:#EFEAE0;font-family:'Inter Tight',sans-serif;min-height:100vh}
+.page{max-width:760px;margin:0 auto;padding:52px 44px}
+
+/* Header */
+.header{margin-bottom:36px;padding-bottom:24px;border-bottom:1px solid #1E2530;display:flex;justify-content:space-between;align-items:flex-end;gap:24px}
+.kicker{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:#7C8693;margin-bottom:10px}
+.headline{font-size:32px;font-weight:800;letter-spacing:-0.03em;line-height:1.12;color:#EFEAE0}
+.headline span{color:#D6EE5C}
+.header-right{text-align:right;flex-shrink:0}
+.date{font-family:'JetBrains Mono',monospace;font-size:10px;color:#7C8693;letter-spacing:0.1em;margin-bottom:6px}
+.brand{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:500;color:#D6EE5C}
+
+/* Loom */
+.loom{display:block;background:#131922;border:1px solid #1E2530;border-radius:6px;padding:20px 24px;margin-bottom:32px;text-decoration:none;display:flex;align-items:center;gap:18px;transition:border-color .2s}
+.loom:hover{border-color:rgba(214,238,92,0.4)}
+.loom-play{width:46px;height:46px;border-radius:50%;background:#D6EE5C;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.loom-play span{display:block;width:0;height:0;border-top:9px solid transparent;border-bottom:9px solid transparent;border-left:14px solid #0A0E14;margin-left:3px}
+.loom-label{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:#D6EE5C;margin-bottom:4px}
+.loom-title{font-size:15px;font-weight:600;color:#EFEAE0}
+.loom-sub{font-size:12px;color:#7C8693;margin-top:2px}
+
+/* Intro */
+.intro{font-size:15px;color:#B5B0A7;line-height:1.75;margin-bottom:14px}
+.intro strong{color:#EFEAE0;font-weight:600}
+.intro-lead{font-size:17px;color:#EFEAE0;line-height:1.6;font-weight:500;margin-bottom:16px}
+.intro-lead span{color:#D6EE5C}
+.divider{height:1px;background:#1E2530;margin:36px 0}
+
+/* Recommended hero card */
+.section-label{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:#7C8693;margin-bottom:14px}
+.hero-card{background:#0E1218;border:1px solid rgba(214,238,92,0.25);border-radius:6px;overflow:hidden;margin-bottom:14px}
+.hero-ribbon{background:rgba(214,238,92,0.08);border-bottom:1px solid rgba(214,238,92,0.2);font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:0.16em;color:#D6EE5C;padding:8px 24px;display:flex;justify-content:space-between}
+.hero-top{padding:24px 24px 4px}
+.hero-option{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:#D6EE5C;margin-bottom:10px}
+.hero-outcome{font-size:24px;font-weight:800;letter-spacing:-0.02em;color:#EFEAE0;line-height:1.18;margin-bottom:10px}
+.hero-outcome span{color:#D6EE5C}
+.hero-desc{font-size:13px;color:#B5B0A7;line-height:1.65;margin-bottom:6px}
+.hero-price{padding:16px 24px;display:flex;align-items:baseline;gap:10px;border-top:1px solid #1E2530;border-bottom:1px solid #1E2530;margin-top:16px}
+.hero-amount{font-family:'JetBrains Mono',monospace;font-size:40px;font-weight:500;color:#D6EE5C;line-height:1}
+.hero-period{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:#7C8693}
+.hero-items{padding:20px 24px;display:flex;flex-direction:column;gap:13px}
+.hero-item{display:flex;gap:11px;align-items:flex-start}
+.hero-dot{width:6px;height:6px;border-radius:50%;background:#D6EE5C;flex-shrink:0;margin-top:6px}
+.hero-item-title{font-size:14px;font-weight:600;color:#EFEAE0;margin-bottom:2px}
+.hero-item-desc{font-size:12px;color:#7C8693;line-height:1.55}
+.bonus{background:rgba(214,238,92,0.05);border-top:1px solid rgba(214,238,92,0.15);padding:16px 24px;display:flex;gap:11px;align-items:flex-start}
+.bonus-tag{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:#0A0E14;background:#D6EE5C;padding:3px 7px;border-radius:3px;flex-shrink:0;font-weight:500}
+.bonus-text{font-size:12.5px;color:#B5B0A7;line-height:1.6}
+.bonus-text strong{color:#EFEAE0;font-weight:600}
+
+/* Pays for itself */
+.roi{background:#131922;border:1px solid #1E2530;border-left:2px solid #D6EE5C;border-radius:4px;padding:20px 24px;margin-bottom:36px}
+.roi-label{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:0.14em;text-transform:uppercase;color:#D6EE5C;margin-bottom:8px}
+.roi-text{font-size:14px;color:#EFEAE0;line-height:1.7}
+.roi-text strong{color:#D6EE5C;font-weight:600}
+.roi-sub{font-size:12px;color:#7C8693;line-height:1.6;margin-top:14px}
+.roi-lever{font-size:13px;color:#B5B0A7;line-height:1.65;margin-top:13px;padding-left:14px;border-left:1px solid #2A323D}
+.roi-lever strong{color:#EFEAE0;font-weight:600}
+
+/* Smaller options */
+.alt-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:#1E2530;border-radius:4px;overflow:hidden;margin-bottom:14px}
+.alt{background:#131922;padding:20px 22px;display:flex;flex-direction:column}
+.alt-option{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:#7C8693;margin-bottom:8px}
+.alt-title{font-size:15px;font-weight:700;letter-spacing:-0.01em;color:#EFEAE0;line-height:1.25;margin-bottom:8px}
+.alt-desc{font-size:12px;color:#7C8693;line-height:1.6;margin-bottom:14px;flex:1}
+.alt-price{font-family:'JetBrains Mono',monospace;font-size:24px;font-weight:500;color:#B5B0A7;line-height:1}
+.alt-price span{font-size:9px;letter-spacing:0.1em;text-transform:uppercase;color:#7C8693}
+.alt-note{font-size:12px;color:#7C8693;line-height:1.65;margin-bottom:36px}
+.alt-note strong{color:#B5B0A7}
+
+/* Guarantee */
+.guarantee{background:#131922;border:1px solid #1E2530;border-radius:4px;padding:18px 22px;margin-bottom:32px;display:flex;gap:14px;align-items:flex-start}
+.g-mark{font-size:20px;flex-shrink:0;line-height:1.3}
+.g-label{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:0.14em;text-transform:uppercase;color:#7C8693;margin-bottom:6px}
+.g-text{font-size:13px;color:#EFEAE0;line-height:1.7}
+.g-text strong{color:#D6EE5C}
+
+/* Next step / CTA */
+.next{background:rgba(214,238,92,0.05);border:1px solid rgba(214,238,92,0.25);border-radius:6px;padding:30px;margin-bottom:32px;text-align:center}
+.next-label{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:#D6EE5C;margin-bottom:10px}
+.next-title{font-size:24px;font-weight:800;letter-spacing:-0.02em;color:#EFEAE0;margin-bottom:12px;line-height:1.2}
+.next-text{font-size:14px;color:#B5B0A7;line-height:1.75;max-width:52ch;margin:0 auto 22px}
+.cta-btn{display:inline-block;background:#D6EE5C;color:#0A0E14;font-family:'Inter Tight',sans-serif;font-size:16px;font-weight:700;letter-spacing:-0.01em;padding:15px 38px;border-radius:5px;text-decoration:none;transition:transform .15s}
+.cta-btn:hover{transform:translateY(-1px)}
+.cta-sub{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.08em;color:#7C8693;margin-top:14px}
+
+.footer{border-top:1px solid #1E2530;padding-top:22px;display:flex;justify-content:space-between;align-items:center}
+.footer-left{font-family:'JetBrains Mono',monospace;font-size:10px;color:#7C8693;line-height:1.8}
+.footer-right{font-family:'JetBrains Mono',monospace;font-size:10px;color:#7C8693;text-align:right;line-height:1.8}
+
+@media(max-width:680px){
+  .page{padding:36px 22px}
+  .alt-grid{grid-template-columns:1fr}
+  .headline{font-size:26px}
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="header">
+    <div>
+      <div class="kicker">Custom offer · Phoenix · spa &amp; aesthetics</div>
+      <div class="headline">Jamie, let's build<br><span>your software.</span></div>
+    </div>
+    <div class="header-right">
+      <div class="date">JUNE 2026</div>
+      <div class="brand">SOAP · soap-ai.com</div>
+    </div>
+  </div>
+
+  <!-- LOOM -->
+  <a class="loom" href="#" id="loom-link">
+    <div class="loom-play"><span></span></div>
+    <div>
+      <div class="loom-label">Watch first · 90 seconds</div>
+      <div class="loom-title">Jamie — start here before you read anything</div>
+      <div class="loom-sub">I walk you through the three options and which one I'd pick if I were you.</div>
+    </div>
+  </a>
+
+  <!-- INTRO -->
+  <div class="intro-lead">The software you want to <span>sell</span> is the same software your business <span>needs to run.</span></div>
+  <div class="intro">So building it isn't a cost. It's two wins in one move. Every process we map, every tool we wire up, every automation we ship is Phoenix running tighter <em>and</em> version one of the product you take to the wider industry.</div>
+  <div class="intro">Three ways in. Same direction. The only question is how far down the build you want to go in round one.</div>
+
+  <div class="divider"></div>
+
+  <!-- HERO: OPTION 3 -->
+  <div class="section-label">The one I'd pick</div>
+  <div class="hero-card">
+    <div class="hero-ribbon"><span>RECOMMENDED</span><span>Pays for itself fastest</span></div>
+    <div class="hero-top">
+      <div class="hero-option">Option 03 · Build</div>
+      <div class="hero-outcome">Walk away with a working tool <span>live inside Phoenix.</span></div>
+      <div class="hero-desc">We don't just plan it. We build the first module of your software and switch it on in your real business. You see it working before we're done. This is the only option that puts money back in your pocket while we build the product.</div>
+    </div>
+    <div class="hero-price">
+      <div class="hero-amount">$5,000</div>
+      <div class="hero-period">USD · 50% deposit to begin</div>
+    </div>
+    <div class="hero-items">
+      <div class="hero-item">
+        <div class="hero-dot"></div>
+        <div>
+          <div class="hero-item-title">Founder dashboard — built and live</div>
+          <div class="hero-item-desc">Both sites, one screen. Revenue, occupancy, rebooking rate, no-shows, vouchers — live. This is module one of the AI Beauty Business Manager, running in your actual business.</div>
+        </div>
+      </div>
+      <div class="hero-item">
+        <div class="hero-dot"></div>
+        <div>
+          <div class="hero-item-title">Phoenix fully documented</div>
+          <div class="hero-item-desc">Every process across both sites mapped end to end. This is your franchise-ready playbook — and the build spec for the software.</div>
+        </div>
+      </div>
+      <div class="hero-item">
+        <div class="hero-dot"></div>
+        <div>
+          <div class="hero-item-title">The full opportunity roadmap</div>
+          <div class="hero-item-desc">Every AI build ranked by what it's worth and how fast it pays. What we build first, and what comes next.</div>
+        </div>
+      </div>
+      <div class="hero-item">
+        <div class="hero-dot"></div>
+        <div>
+          <div class="hero-item-title">Idea validated to sell</div>
+          <div class="hero-item-desc">Market, competitors, build cost, revenue model — the case you take to investors, built on a product they can see working.</div>
+        </div>
+      </div>
+    </div>
+    <div class="bonus">
+      <div class="bonus-tag">Bonus</div>
+      <div class="bonus-text"><strong>Your SOPs become a second income.</strong> The processes we document don't just feed the software. We package them into a coaching product you can sell to other spa owners — revenue while the build runs.</div>
+    </div>
+  </div>
+
+  <!-- PAYS FOR ITSELF -->
+  <div class="roi">
+    <div class="roi-label">Why this pays for itself — without selling anything new</div>
+    <div class="roi-text">You told us the two things you want: <strong>better margins and lower headcount.</strong> The dashboard pulls both out of the business you already run. No new service, no new customers — nothing changes except what you can finally see.</div>
+    <div class="roi-lever"><strong>Raise prices where the data backs it.</strong> You said you want to put prices up and don't know where. The dashboard shows which treatments and slots are always full — the ones with room to move. A 2% lift on Brighton alone is ~£6,200 a year. Same service. Straight to margin.</div>
+    <div class="roi-lever"><strong>Stop paying for empty rooms.</strong> Running two sites remotely, you can't see where staff hours are being paid against empty slots. The dashboard shows utilisation per site, per therapist, live — so you can tighten the exact headcount cost you told us frustrates you most.</div>
+    <div class="roi-sub">And the real return: two businesses on one screen you can glance at. For a founder running on intuition across two sites, that's every decision made on data instead of memory. The £4K is the cheap part.</div>
+  </div>
+
+  <!-- SMALLER OPTIONS -->
+  <div class="section-label">Or start smaller</div>
+  <div class="alt-grid">
+    <div class="alt">
+      <div class="alt-option">Option 01 · Feasibility</div>
+      <div class="alt-title">Validate the idea first.</div>
+      <div class="alt-desc">Market, competitors, build cost, revenue model, and a clear yes or no on the software — before you commit to building. We do the work. You get a verdict.</div>
+      <div class="alt-price">$2,000<br><span>USD · 1 week</span></div>
+    </div>
+    <div class="alt">
+      <div class="alt-option">Option 02 · Document</div>
+      <div class="alt-title">Map Phoenix. Build the case to raise.</div>
+      <div class="alt-desc">Everything in Option 01, plus your full operations, systems and process maps, and a fundraising roadmap built on real data. The blueprint, not the build.</div>
+      <div class="alt-price">$3,000<br><span>USD · 2 weeks</span></div>
+    </div>
+  </div>
+  <div class="alt-note"><strong>Straight talk:</strong> 01 and 02 are us doing the groundwork. Useful, but nothing goes live in your business. Option 03 is the only one where you leave with a working tool and money coming back. If the goal is to build the thing, start there.</div>
+
+  <!-- GUARANTEE -->
+  <div class="guarantee">
+    <div class="g-mark">🛡️</div>
+    <div>
+      <div class="g-label">The guarantee</div>
+      <div class="g-text">If the dashboard doesn't pay for itself inside <strong>90 days of going live</strong>, we keep building until it does. You don't carry the risk. We do.</div>
+    </div>
+  </div>
+
+  <!-- NEXT STEP -->
+  <div class="next">
+    <div class="next-label">One step to start</div>
+    <div class="next-title">Reply with a 3.</div>
+    <div class="next-text">That's it. Send me the number and I'll send back the deposit link and a start date this week. Intake within 48 hours, dashboard live before we close. You're the first spa on this — Phoenix becomes the case study the whole product is built on.</div>
+    <a class="cta-btn" href="#" id="cta-link">Message me a 3 →</a>
+    <div class="cta-sub">Prefer to start smaller? Reply 1 or 2. Any of them moves us forward.</div>
+  </div>
+
+  <div class="footer">
+    <div class="footer-left">Phoenix · Custom Offer · June 2026<br>Prepared by SOAP for Jamie Richardson</div>
+    <div class="footer-right">SOAP · soap-ai.com<br>Simplify Operations. Automate Profit.</div>
+  </div>
+
+</div>
+</body>
+</html>
